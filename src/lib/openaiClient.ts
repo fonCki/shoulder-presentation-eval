@@ -3,7 +3,9 @@
 // -----------------------------------------------------------------------------
 // Extracts numerical labels from images using GPT-4 Vision.
 // Reads tag from the corner of a photo.
-// API key is read from environment variables (VITE_OPENAI_KEY).
+// The key comes from VITE_OPENAI_KEY. Anything named VITE_* is copied into the
+// public JavaScript bundle, so only set it for local use, never on the hosted
+// site. Without a key the label helper is skipped.
 // -----------------------------------------------------------------------------
 import { parseLabelToken } from './labelParser';
 
@@ -35,6 +37,7 @@ async function bitmapToDataUrl(bmp: ImageBitmap): Promise<string> {
  * @returns A number between 0 and 1, or null if no label is found.
  */
 export async function openaiExtractLabel(bmp: ImageBitmap): Promise<number|null> {
+    if (!OPENAI_KEY) return null;         // no key configured → helper is off
     try {
         const dataURL = await bitmapToDataUrl(bmp);
 

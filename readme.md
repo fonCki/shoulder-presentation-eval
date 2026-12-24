@@ -17,6 +17,8 @@ A lightweight **web app** that rates how well a portrait meets the shoulder‑pr
 | 🧾  | **Manual Label OCR** (opt‑in) | Uses GPT‑Vision to read your ground‑truth label if present |
 
 > The app works **without** an OpenAI key.  The key is only needed if you enable the optional OCR‐label helper.
+>
+> **Do not set the key on a hosted build.** `VITE_OPENAI_KEY` is copied into the public JavaScript bundle, where anyone can read it. Use it only when running the app locally.
 
 ---
 
